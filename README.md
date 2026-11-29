@@ -133,6 +133,7 @@ Creating utilities and tools that make development, learning, and everyday workf
 
 ## Community
 
+<p align="center">
   <a href="https://techwithcheeku.lovable.app/"><img src="https://img.shields.io/badge/Website-Enter%20the%20lab-60A5FA?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
   <a href="https://discord.gg/c9Ce54dw96"><img src="https://img.shields.io/badge/Discord-Connect-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
   <a href="https://whatsapp.com/channel/0029Vb9OpwgD8SDvISwrn73Y"><img src="https://img.shields.io/badge/WhatsApp-Follow-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp channel" /></a>
