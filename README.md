@@ -27,8 +27,6 @@
 </td>
 <td width="32%" align="center" valign="middle">
 
-<img src="https://avatars.githubusercontent.com/u/235286067?v=4" width="128" alt="Mr.Cheeku GitHub profile photo" />
-
 <img src="https://i.imgflip.com/65efzo.gif" height="150" alt="Animated character visual" />
 
 </td>
