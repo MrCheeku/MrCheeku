@@ -149,6 +149,6 @@ Creating utilities and tools that make development, learning, and everyday workf
 
 **Engineered by Mr.Cheeku**
 
-<sub>Gamer · FUTURE BUILDER · Tech Creator</sub>
+<sub>“I transcend the ontological confines of convention, transmuting abstract cognition into unprecedented architectures of intelligence and innovation.”</sub>
 
 </div>
