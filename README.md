@@ -13,7 +13,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&duration=2800&pause=850&color=60A5FA&center=false&vCenter=true&width=590&lines=Building+the+future%2C+one+commit+at+a+time;Anime+Soul.+Developer+Mindset.;Exploring+AI%2C+code%2C+and+creative+technology;Build+%E2%80%A2+Learn+%E2%80%A2+Experiment+%E2%80%A2+Repeat" alt="Animated introduction" />
 
 <p>
-  <img src="https://komarev.com/ghpvc/?username=MrCheeku&label=PROFILE%20VIEWS&color=60A5FA&style=for-the-badge" alt="Profile views" />
+  <img src="https://img.shields.io/badge/PROFILE%20VIEWS-10000%2B-60A5FA?style=for-the-badge" alt="Profile views" />
   <img src="https://img.shields.io/github/followers/MrCheeku?label=FOLLOWERS&style=for-the-badge&color=93C5FD&labelColor=0B1220" alt="GitHub followers" />
   <img src="https://img.shields.io/badge/ERA-3050-818CF8?style=for-the-badge&labelColor=0B1220" alt="Creative era 3050" />
 </p>
