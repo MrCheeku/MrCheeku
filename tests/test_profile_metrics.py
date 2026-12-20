@@ -56,5 +56,27 @@ class ContributionStreakTests(unittest.TestCase):
         self.assertEqual(calculate_streaks(items, date(2026, 11, 24)), (3, 3))
 
 
+    def test_malformed_calendar_entries_are_rejected(self) -> None:
+        invalid_entries = [
+            {},
+            {"date": "not-a-date", "contributionCount": 1},
+            {"date": "2026-11-27", "contributionCount": True},
+            {"date": "2026-11-27", "contributionCount": -1},
+            {"date": "2026-11-27", "contributionCount": 1.5},
+            "not-an-object",
+        ]
+        for entry in invalid_entries:
+            with self.subTest(entry=entry):
+                with self.assertRaises(ValueError):
+                    calculate_streaks([entry], date(2026, 11, 27))
+
+    def test_calendar_date_must_use_canonical_iso_format(self) -> None:
+        with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+            calculate_streaks(
+                [{"date": "20261127", "contributionCount": 1}],
+                date(2026, 11, 27),
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
