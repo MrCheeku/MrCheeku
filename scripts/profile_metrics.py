@@ -118,11 +118,31 @@ def validate_profile_user(user: Any) -> dict[str, Any]:
     # Reuse the same strict date/count validation as streak computation.
     calculate_streaks(days, date.today())
 
+    # The GraphQL calendar total is the sum of its daily counts. Reject
+    # duplicated or internally inconsistent days instead of publishing
+    # misleading contribution totals and streaks.
+    seen_dates: set[str] = set()
+    for day in days:
+        day_text = day["date"]
+        if day_text in seen_dates:
+            raise ValueError(f"contributionCalendar contains duplicate date {day_text}.")
+        seen_dates.add(day_text)
+    daily_total = sum(day["contributionCount"] for day in days)
+    if daily_total != calendar["totalContributions"]:
+        raise ValueError(
+            "contributionCalendar.totalContributions does not match the daily counts."
+        )
+
     repositories = _require_object(user_data.get("repositories"), "user.repositories")
-    _require_count(repositories.get("totalCount"), "repositories.totalCount")
+    repository_total = _require_count(
+        repositories.get("totalCount"),
+        "repositories.totalCount",
+    )
     nodes = repositories.get("nodes")
     if not isinstance(nodes, list):
         raise ValueError("repositories.nodes must be a list.")
+    if len(nodes) > repository_total:
+        raise ValueError("repositories.nodes cannot exceed repositories.totalCount.")
 
     for repo_index, repository in enumerate(nodes):
         repo_data = _require_object(repository, f"repositories.nodes[{repo_index}]")
