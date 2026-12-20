@@ -155,3 +155,103 @@ class ProfilePayloadValidationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_profile_user(payload)
 
+    def test_rejects_non_object_user_and_invalid_connection_counts(self) -> None:
+        from scripts.profile_metrics import validate_profile_user
+
+        for value in (None, [], "user"):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "GitHub user"):
+                    validate_profile_user(value)
+
+        for connection in (None, [], {"totalCount": True}, {"totalCount": -1}):
+            payload = valid_profile_user()
+            payload["followers"] = connection
+            with self.subTest(connection=connection):
+                with self.assertRaises(ValueError):
+                    validate_profile_user(payload)
+
+    def test_rejects_malformed_contribution_connections_and_weeks(self) -> None:
+        from scripts.profile_metrics import validate_profile_user
+
+        cases = []
+        missing_following = valid_profile_user()
+        missing_following["following"] = None
+        cases.append(missing_following)
+
+        invalid_contributions = valid_profile_user()
+        invalid_contributions["contributionsCollection"] = []
+        cases.append(invalid_contributions)
+
+        invalid_calendar = valid_profile_user()
+        invalid_calendar["contributionsCollection"]["contributionCalendar"] = None
+        cases.append(invalid_calendar)
+
+        invalid_total = valid_profile_user()
+        invalid_total["contributionsCollection"]["contributionCalendar"]["totalContributions"] = True
+        cases.append(invalid_total)
+
+        invalid_weeks = valid_profile_user()
+        invalid_weeks["contributionsCollection"]["contributionCalendar"]["weeks"] = {}
+        cases.append(invalid_weeks)
+
+        invalid_week = valid_profile_user()
+        invalid_week["contributionsCollection"]["contributionCalendar"]["weeks"] = [None]
+        cases.append(invalid_week)
+
+        for payload in cases:
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    validate_profile_user(payload)
+
+    def test_rejects_malformed_repository_and_language_connections(self) -> None:
+        from scripts.profile_metrics import validate_profile_user
+
+        cases = []
+        invalid_repositories = valid_profile_user()
+        invalid_repositories["repositories"] = None
+        cases.append(invalid_repositories)
+
+        invalid_repository_count = valid_profile_user()
+        invalid_repository_count["repositories"]["totalCount"] = "one"
+        cases.append(invalid_repository_count)
+
+        invalid_nodes = valid_profile_user()
+        invalid_nodes["repositories"]["nodes"] = None
+        cases.append(invalid_nodes)
+
+        invalid_name = valid_profile_user()
+        invalid_name["repositories"]["nodes"][0]["name"] = " "
+        cases.append(invalid_name)
+
+        invalid_stars = valid_profile_user()
+        invalid_stars["repositories"]["nodes"][0]["stargazerCount"] = -1
+        cases.append(invalid_stars)
+
+        invalid_languages = valid_profile_user()
+        invalid_languages["repositories"]["nodes"][0]["languages"] = None
+        cases.append(invalid_languages)
+
+        invalid_edges = valid_profile_user()
+        invalid_edges["repositories"]["nodes"][0]["languages"]["edges"] = None
+        cases.append(invalid_edges)
+
+        invalid_edge = valid_profile_user()
+        invalid_edge["repositories"]["nodes"][0]["languages"]["edges"] = [None]
+        cases.append(invalid_edge)
+
+        invalid_language_node = valid_profile_user()
+        invalid_language_node["repositories"]["nodes"][0]["languages"]["edges"][0]["node"] = None
+        cases.append(invalid_language_node)
+
+        for payload in cases:
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    validate_profile_user(payload)
+
+    def test_stargazer_count_is_optional_for_repository_payloads(self) -> None:
+        from scripts.profile_metrics import validate_profile_user
+
+        payload = valid_profile_user()
+        del payload["repositories"]["nodes"][0]["stargazerCount"]
+        self.assertIs(validate_profile_user(payload), payload)
+
