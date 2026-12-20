@@ -10,7 +10,7 @@ import os
 import urllib.error
 import urllib.request
 
-from profile_metrics import calculate_streaks
+from profile_metrics import calculate_streaks, validate_profile_user
 from datetime import date, timedelta
 from html import escape
 
@@ -101,7 +101,7 @@ query {{
 }}
 """
 
-user = gql(query)
+user = validate_profile_user(gql(query))
 contributions = user["contributionsCollection"]
 calendar = contributions["contributionCalendar"]
 days = [

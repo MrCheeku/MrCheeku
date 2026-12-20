@@ -7,8 +7,8 @@
 <td width="68%" valign="middle">
 
 <h1>Hey, I'm <strong>Mr.Cheeku</strong> 👋</h1>
-<h3>Tech Creator</h3>
-<p><strong>Software Developer</strong> · <strong>AI Enthusiast</strong> · <strong>BSSE Student</strong></p>
+<h3>Prompt Engineer &amp; Tech Creator</h3>
+<p><strong>Software Developer</strong> · <strong>AI Automation</strong> · <strong>Prompt Engineer</strong> · <strong>BSSE Student</strong></p>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&duration=2800&pause=850&color=60A5FA&center=false&vCenter=true&width=590&lines=Building+the+future%2C+one+commit+at+a+time;Anime+Soul.+Developer+Mindset.;Exploring+AI%2C+code%2C+and+creative+technology;Build+%E2%80%A2+Learn+%E2%80%A2+Experiment+%E2%80%A2+Repeat" alt="Animated introduction" />
 
@@ -39,7 +39,7 @@
 
 ## The Human Behind the Interface
 
-I'm **Mr.Cheeku** — a **BSSE student**, Software Developer, AI Enthusiast , Angry Bird Lover , Tekken Lover , Gamer. I enjoy bringing creative ideas to life through software, exploring emerging technology, and building practical tools with a distinctive visual identity.
+I'm **Mr.Cheeku** — a **BSSE student**, software developer, prompt engineer, and AI automation enthusiast. I enjoy turning ideas into practical software, designing effective prompts and workflows, and exploring emerging technology with a distinctive visual identity.
 
 My world sits somewhere between late-night gaming scenes, futuristic interfaces, curious experiments, and the endless possibilities of code.
 
@@ -48,7 +48,7 @@ My world sits somewhere between late-night gaming scenes, futuristic interfaces,
 | Signal | Focus |
 |:--|:--|
 | **01** | 💻 Software development and application design |
-| **02** | 🤖 Artificial intelligence and AI-assisted workflows |
+| **02** | 🤖 Prompt engineering, AI automation, and AI-assisted workflows |
 | **03** | 📱 Application development |
 | **04** | 🛡️ Defensive cybersecurity and secure-by-design thinking |
 | **05** | 🧠 Problem solving and technical experimentation |
