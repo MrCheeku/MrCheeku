@@ -78,8 +78,6 @@ class ContributionStreakTests(unittest.TestCase):
             )
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 def valid_profile_user() -> dict[str, object]:
     return {
@@ -95,7 +93,7 @@ def valid_profile_user() -> dict[str, object]:
                 "weeks": [
                     {
                         "contributionDays": [
-                            {"date": "2026-12-18", "contributionCount": 2},
+                            {"date": "2026-12-18", "contributionCount": 16},
                             {"date": "2026-12-19", "contributionCount": 0},
                         ]
                     }
@@ -248,6 +246,29 @@ class ProfilePayloadValidationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_profile_user(payload)
 
+    def test_rejects_duplicate_dates_and_inconsistent_calendar_totals(self) -> None:
+        from scripts.profile_metrics import validate_profile_user
+
+        duplicate_date = valid_profile_user()
+        days = duplicate_date["contributionsCollection"]["contributionCalendar"]["weeks"][0]["contributionDays"]
+        days.append({"date": "2026-12-18", "contributionCount": 0})
+
+        mismatched_total = valid_profile_user()
+        mismatched_total["contributionsCollection"]["contributionCalendar"]["totalContributions"] = 17
+
+        for payload in (duplicate_date, mismatched_total):
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    validate_profile_user(payload)
+
+    def test_rejects_repository_nodes_exceeding_total_count(self) -> None:
+        from scripts.profile_metrics import validate_profile_user
+
+        payload = valid_profile_user()
+        payload["repositories"]["totalCount"] = 0
+        with self.assertRaisesRegex(ValueError, "cannot exceed"):
+            validate_profile_user(payload)
+
     def test_stargazer_count_is_optional_for_repository_payloads(self) -> None:
         from scripts.profile_metrics import validate_profile_user
 
@@ -255,3 +276,6 @@ class ProfilePayloadValidationTests(unittest.TestCase):
         del payload["repositories"]["nodes"][0]["stargazerCount"]
         self.assertIs(validate_profile_user(payload), payload)
 
+
+if __name__ == "__main__":
+    unittest.main()
